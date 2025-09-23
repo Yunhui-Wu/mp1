@@ -42,6 +42,16 @@ const debouncedUpdateActive = debounce(updateActiveNavLink, 10);
 function initializeNavigation() {
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+
+  if (mobileMenuToggle && navMenu) {
+    mobileMenuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      const isOpen = navMenu.classList.contains('active');
+      mobileMenuToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+  }
 
   navLinks.forEach(link => {
     link.addEventListener('click', (e) => {
@@ -51,6 +61,11 @@ function initializeNavigation() {
       if (target) {
         const offsetTop = target.offsetTop - 80;
         window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+        
+        if (navMenu && navMenu.classList.contains('active')) {
+          navMenu.classList.remove('active');
+          mobileMenuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        }
       }
     });
   });
